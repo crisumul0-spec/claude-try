@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atrapa las gotas - prueba nivel 20</title>
+<title>Atrapa las gotas 2.5D</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e6f0f1;--ink:#0f3d4a;--stage:#e4f1f2;--sky:#cfe6ec;--sky2:#eaf5f6;--floor:#b5d3d6;--lane:#e4f1f2;--line:#7fa9b0;--drop:#1b8fb5;--drop2:#7fd6f0;--rock:#7a5c4b;--rock2:#a38672;--bucket:#e08f1f;--bucket2:#ffc35c;--hole:#5a3a10;--shadow:rgba(15,61,74,.25);--hit:rgba(214,69,69,.28);--btn:#1b8fb5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +45,7 @@ window.onerror=m=>fail(m);
 const W=360,H=540,CX=W/2,HZ=130,FY=470,HW=150;
 const sc=t=>.02+.98*t*t,yy=s=>HZ+(FY-HZ)*s,xx=(wx,s)=>CX+wx*HW*s;
 let lp=0,doneB=0,warnT=0,warned=false,bossT=0,boss=null,streak=0,bestS=0,curL=1,lvT=0,shields=0,slowT=0,slowM=1,st='idle',score=0,lives=5,best=0,items=[],spawn=0,flash=0,last=0,off=0,px=0,tx=0;
-try{best=+localStorage.getItem('gotas-best-test20')||0}catch(e){}
+try{best=+localStorage.getItem('gotas-best')||0}catch(e){}
 const keys={};
 function hud(){$('score').textContent=score;$('lives').textContent=lives;$('best').textContent=best}
 function lvl(){return Math.min(doneB===0?10:20,1+Math.floor(lp/50))}
@@ -79,10 +79,10 @@ function musicTick(){
 function pause(){if(st!=='play')return;st='pause';$('title').textContent='Pausa';$('msg').textContent='Pulsa espacio para continuar.';$('go').textContent='Continuar';$('ov').hidden=false}
 function resume(){if(st!=='pause')return;st='play';$('ov').hidden=true;last=performance.now()}
 function togglePause(){st==='pause'?resume():pause()}
-function start(){beep(1,.01,'sine',.0001);st='play';score=950;lives=5;shields=0;slowT=0;slowM=1;curL=20;lvT=2;streak=0;bestS=0;boss=null;warnT=0;warned=false;lp=950;doneB=1;fx();items=[];spawn=0;flash=0;px=tx=0;hud();$('ov').hidden=true;last=performance.now()}
+function start(){beep(1,.01,'sine',.0001);st='play';score=0;lives=5;shields=0;slowT=0;slowM=1;curL=1;lvT=0;streak=0;bestS=0;boss=null;warnT=0;warned=false;lp=0;doneB=0;fx();items=[];spawn=0;flash=0;px=tx=0;hud();$('ov').hidden=true;last=performance.now()}
 function end(){
   st='over';
-  if(score>best){best=score;try{localStorage.setItem('gotas-best-test20',best)}catch(e){}}
+  if(score>best){best=score;try{localStorage.setItem('gotas-best',best)}catch(e){}}
   hud();
   $('title').textContent='¡Fin del juego!';
   $('msg').textContent='Llegaste al nivel '+curL+' con '+score+' gotas. Mejor racha: '+bestS+'.';
@@ -91,7 +91,7 @@ function end(){
 }
 function win(){
   st='over';
-  if(score>best){best=score;try{localStorage.setItem('gotas-best-test20',best)}catch(e){}}
+  if(score>best){best=score;try{localStorage.setItem('gotas-best',best)}catch(e){}}
   hud();beep(784,.5,'triangle',.4);
   $('title').textContent='¡Ganaste!';
   $('msg').textContent='Derrotaste al jefe final del nivel 20 con '+score+' gotas. Mejor racha: '+bestS+'.';
